@@ -1,20 +1,28 @@
+spool U:\F26-ITC341\ITC341_FinalProject\finalLog.txt
+
+
+set echo on;
+
 -- Create all tables
-CREATE TABLE employees (
+
+drop table Employees cascade constraints;
+CREATE TABLE Employees (
     empId       NUMBER(6) PRIMARY KEY,
     firstName   VARCHAR2(40) NOT NULL,
     lastName    VARCHAR2(40) NOT NULL,
     occupation  VARCHAR2(40) NOT NULL
 );
 
-CREATE TABLE doctors (
+drop table Doctors cascade constraints;
+CREATE TABLE Doctors (
     docId       NUMBER(6) PRIMARY KEY,
     firstName   VARCHAR2(40) NOT NULL,
     lastName    VARCHAR2(40) NOT NULL,
-    patients    VARCHAR2(100),
     ssn         VARCHAR2(11) UNIQUE
 );
 
-CREATE TABLE patients (
+drop table Patients cascade constraints;
+CREATE TABLE Patients (
     patientId   NUMBER(8) PRIMARY KEY,
     firstName   VARCHAR2(40) NOT NULL,
     lastName    VARCHAR2(40) NOT NULL,
@@ -25,171 +33,105 @@ CREATE TABLE patients (
     treatment   VARCHAR2(200),
     daysIn      NUMBER(4),
     docId       NUMBER(6),
-    careEmpId   NUMBER(6),
-
-    CONSTRAINT fk_patient_doctor
-        FOREIGN KEY (docId) REFERENCES doctors (docId),
-
-    CONSTRAINT fk_patient_employee
-        FOREIGN KEY (careEmpId) REFERENCES employees (empId)
+    careEmpId   NUMBER(6)
 );
 
-CREATE TABLE rooms (
+drop table Rooms cascade constraints;
+CREATE TABLE Rooms (
     patientId      NUMBER(8) PRIMARY KEY,
     roomNum        VARCHAR2(10) NOT NULL UNIQUE,
     roomType       VARCHAR2(30) NOT NULL,
-    tendingEmpId   NUMBER(6),
-
-    CONSTRAINT fk_room_patient
-        FOREIGN KEY (patientId) REFERENCES patients (patientId),
-
-    CONSTRAINT fk_room_employee
-        FOREIGN KEY (tendingEmpId) REFERENCES employees (empId)
+    tendingEmpId   NUMBER(6)
 );
 
-CREATE TABLE billing (
+drop table Billing cascade constraints;
+CREATE TABLE Billing (
     patId       NUMBER(8) PRIMARY KEY,
     amount      NUMBER(10,2) NOT NULL,
-    treatment   VARCHAR2(200),
-
-    CONSTRAINT fk_billing_patient
-        FOREIGN KEY (patId) REFERENCES patients (patientId),
-
-    CONSTRAINT ck_billing_amount
-        CHECK (amount >= 0)
+    treatment   VARCHAR2(200)
 );
 
 
 -- Insert sample data
-INSERT INTO employees (empId, firstName, lastName, occupation)
-VALUES (101, 'Ava', 'Patel', 'Nurse');
+INSERT INTO Employees VALUES (101, 'Ava', 'Patel', 'Nurse');
 
-INSERT INTO employees (empId, firstName, lastName, occupation)
-VALUES (102, 'Noah', 'Brooks', 'Phlebotomist');
+INSERT INTO Employees VALUES (102, 'Noah', 'Brooks', 'Phlebotomist');
 
-INSERT INTO employees (empId, firstName, lastName, occupation)
-VALUES (103, 'Chris', 'Smith', 'Intern');
+INSERT INTO Employees VALUES (103, 'Chris', 'Smith', 'Intern');
 
-INSERT INTO employees (empId, firstName, lastName, occupation)
-VALUES (104, 'Matthew', 'Marshall', 'Scrub Tech');
+INSERT INTO Employees VALUES (104, 'Matthew', 'Marshall', 'Scrub Tech');
 
-INSERT INTO employees (empId, firstName, lastName, occupation)
-VALUES (105, 'Lisa', 'Walters', 'Resident');
+INSERT INTO Employees VALUES (105, 'Lisa', 'Walters', 'Resident');
 
 
 
-INSERT INTO doctors (docId, firstName, lastName, patients, ssn)
-VALUES (201, 'Leah', 'Morgan', NULL, '201-22-3301');
+INSERT INTO Doctors VALUES (201, 'Leah', 'Morgan', '201-22-3301');
 
-INSERT INTO doctors (docId, firstName, lastName, patients, ssn)
-VALUES (202, 'Rachel', 'Bailey', NULL, '202-22-4718');
+INSERT INTO Doctors VALUES (202, 'Rachel', 'Bailey', '202-22-4718');
 
-INSERT INTO doctors (docId, firstName, lastName, patients, ssn)
-VALUES (203, 'Lucia', 'Caminos', NULL, '203-51-1801');
+INSERT INTO Doctors VALUES (203, 'Lucia', 'Caminos', '203-51-1801');
 
-INSERT INTO doctors (docId, firstName, lastName, patients, ssn)
-VALUES (204, 'Robert', 'Parks', NULL, '204-90-0924');
+INSERT INTO Doctors VALUES (204, 'Robert', 'Parks', '204-90-0924');
 
-INSERT INTO doctors (docId, firstName, lastName, patients, ssn)
-VALUES (205, 'Jason', 'Duval', NULL, '205-41-4810');
+INSERT INTO Doctors VALUES (205, 'Jason', 'Duval', '205-41-4810');
 
 
 -- roomNum is NULL for now because the Rooms table refers to Patients
-INSERT INTO patients
-    (patientId, firstName, lastName, disease, ssn, phoneNum,
-     roomNum, treatment, daysIn, docId, careEmpId)
-VALUES
-    (1001, 'Olivia', 'Diaz', 'Hypertension', '222-33-4401',
-     '212-555-1001', NULL, 'Medication and blood pressure monitoring',
-     4, 201, 101);
+INSERT INTO Patients VALUES (1001, 'Olivia', 'Diaz', 'Hypertension', '222-33-4401', '212-555-1001', NULL, 'Medication and blood pressure monitoring', 4, 201, 101);
 
-INSERT INTO patients
-    (patientId, firstName, lastName, disease, ssn, phoneNum,
-     roomNum, treatment, daysIn, docId, careEmpId)
-VALUES
-    (1002, 'Liam', 'Turner', 'Fracture', '222-33-4402',
-     '212-555-1002', NULL, 'Cast application and X-ray',
-     6, 202, 102);
+INSERT INTO Patients VALUES (1002, 'Liam', 'Turner', 'Fracture', '222-33-4402', '212-555-1002', NULL, 'Cast application and X-ray', 6, 202, 102);
 
-INSERT INTO patients
-    (patientId, firstName, lastName, disease, ssn, phoneNum,
-     roomNum, treatment, daysIn, docId, careEmpId)
-VALUES
-    (1003, 'Emma', 'Wilson', 'Pneumonia', '222-33-4403',
-     '212-555-1003', NULL, 'Antibiotics and oxygen therapy',
-     5, 203, 103);
+INSERT INTO Patients VALUES (1003, 'Emma', 'Wilson', 'Pneumonia', '222-33-4403', '212-555-1003', NULL, 'Antibiotics and oxygen therapy', 5, 203, 103);
 
-INSERT INTO patients
-    (patientId, firstName, lastName, disease, ssn, phoneNum,
-     roomNum, treatment, daysIn, docId, careEmpId)
-VALUES
-    (1004, 'Mason', 'Brooks', 'Appendicitis', '222-33-4404',
-     '212-555-1004', NULL, 'Appendectomy and post-operative care',
-     3, 204, 104);
+INSERT INTO Patients VALUES (1004, 'Mason', 'Brooks', 'Appendicitis', '222-33-4404', '212-555-1004', NULL, 'Appendectomy and post-operative care', 3, 204, 104);
 
-INSERT INTO patients
-    (patientId, firstName, lastName, disease, ssn, phoneNum,
-     roomNum, treatment, daysIn, docId, careEmpId)
-VALUES
-    (1005, 'Sophia', 'Bennett', 'Migraine', '222-33-4405',
-     '212-555-1005', NULL, 'Pain management and observation',
-     2, 205, 105);
+INSERT INTO Patients VALUES (1005, 'Sophia', 'Bennett', 'Migraine', '222-33-4405', '212-555-1005', NULL, 'Pain management and observation', 2, 205, 105);
 
 
 
-INSERT INTO rooms (patientId, roomNum, roomType, tendingEmpId)
-VALUES (1001, '101', 'Patient Room', 101);
+INSERT INTO Rooms VALUES (1001, '101', 'Patient Room', 101);
 
-INSERT INTO rooms (patientId, roomNum, roomType, tendingEmpId)
-VALUES (1002, '102', 'Patient Room', 102);
+INSERT INTO Rooms VALUES (1002, '102', 'Patient Room', 102);
 
-INSERT INTO rooms (patientId, roomNum, roomType, tendingEmpId)
-VALUES (1003, 'ICU-1', 'ICU', 103);
+INSERT INTO Rooms VALUES (1003, 'ICU-1', 'ICU', 103);
 
-INSERT INTO rooms (patientId, roomNum, roomType, tendingEmpId)
-VALUES (1004, 'OR-1', 'Operating Theater', 104);
+INSERT INTO Rooms VALUES (1004, 'OR-1', 'Operating Theater', 104);
 
-INSERT INTO rooms (patientId, roomNum, roomType, tendingEmpId)
-VALUES (1005, '103', 'Patient Room', 105);
+INSERT INTO Rooms VALUES (1005, '103', 'Patient Room', 105);
 
 
 -- Update each patient's room number
-UPDATE patients SET roomNum = '101'   WHERE patientId = 1001;
-UPDATE patients SET roomNum = '102'   WHERE patientId = 1002;
-UPDATE patients SET roomNum = 'ICU-1' WHERE patientId = 1003;
-UPDATE patients SET roomNum = 'OR-1'  WHERE patientId = 1004;
-UPDATE patients SET roomNum = '103'   WHERE patientId = 1005;
+UPDATE Patients SET roomNum = '101'   WHERE patientId = 1001;
+UPDATE Patients SET roomNum = '102'   WHERE patientId = 1002;
+UPDATE Patients SET roomNum = 'ICU-1' WHERE patientId = 1003;
+UPDATE Patients SET roomNum = 'OR-1'  WHERE patientId = 1004;
+UPDATE Patients SET roomNum = '103'   WHERE patientId = 1005;
 
 
--- Insert one billing record for each patient
-INSERT INTO billing (patId, amount, treatment)
-VALUES (1001, 1800.00, 'Medication and blood pressure monitoring');
+-- Insert one Billing record for each patient
+INSERT INTO Billing VALUES (1001, 1800.00, 'Medication and blood pressure monitoring');
 
-INSERT INTO billing (patId, amount, treatment)
-VALUES (1002, 4200.00, 'Cast application and X-ray');
+INSERT INTO Billing VALUES (1002, 4200.00, 'Cast application and X-ray');
 
-INSERT INTO billing (patId, amount, treatment)
-VALUES (1003, 3750.00, 'Antibiotics and oxygen therapy');
+INSERT INTO Billing VALUES (1003, 3750.00, 'Antibiotics and oxygen therapy');
 
-INSERT INTO billing (patId, amount, treatment)
-VALUES (1004, 5100.00, 'Appendectomy and post-operative care');
+INSERT INTO Billing VALUES (1004, 5100.00, 'Appendectomy and post-operative care');
 
-INSERT INTO billing (patId, amount, treatment)
-VALUES (1005, 1200.00, 'Pain management and observation');
+INSERT INTO Billing VALUES (1005, 1200.00, 'Pain management and observation');
 
 
 COMMIT;
 
 
 -- Display each table
-SELECT * FROM employees ORDER BY empId;
-SELECT * FROM doctors ORDER BY docId;
-SELECT * FROM patients ORDER BY patientId;
-SELECT * FROM rooms ORDER BY roomNum;
-SELECT * FROM billing ORDER BY patId;
+SELECT * FROM Employees ORDER BY empId;
+SELECT * FROM Doctors ORDER BY docId;
+SELECT * FROM Patients ORDER BY patientId;
+SELECT * FROM Rooms ORDER BY roomNum;
+SELECT * FROM Billing ORDER BY patId;
 
 
--- Display patients together with their doctor, caregiver, and room
+-- Display Patients together with their doctor, caregiver, and room
 SELECT
     p.patientId,
     p.firstName AS patientFirstName,
@@ -205,11 +147,13 @@ SELECT
     e.lastName AS caregiverLastName,
     r.roomNum,
     r.roomType
-FROM patients p
-LEFT JOIN doctors d
+FROM Patients p
+LEFT JOIN Doctors d
     ON p.docId = d.docId
-LEFT JOIN employees e
+LEFT JOIN Employees e
     ON p.careEmpId = e.empId
-LEFT JOIN rooms r
+LEFT JOIN Rooms r
     ON p.patientId = r.patientId
 ORDER BY p.patientId;
+
+spool off;
