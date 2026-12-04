@@ -1,0 +1,428 @@
+SQL> 
+SQL> 
+SQL> set echo on;
+SQL> 
+SQL> -- Create all tables
+SQL> 
+SQL> drop table Employees cascade constraints;
+
+Table dropped.
+
+SQL> CREATE TABLE Employees (
+  2  	 empId	     NUMBER(6) PRIMARY KEY,
+  3  	 firstName   VARCHAR2(40) NOT NULL,
+  4  	 lastName    VARCHAR2(40) NOT NULL,
+  5  	 occupation  VARCHAR2(40) NOT NULL
+  6  );
+
+Table created.
+
+SQL> 
+SQL> drop table Doctors cascade constraints;
+
+Table dropped.
+
+SQL> CREATE TABLE Doctors (
+  2  	 docId	     NUMBER(6) PRIMARY KEY,
+  3  	 firstName   VARCHAR2(40) NOT NULL,
+  4  	 lastName    VARCHAR2(40) NOT NULL,
+  5  	 ssn	     VARCHAR2(11) UNIQUE
+  6  );
+
+Table created.
+
+SQL> 
+SQL> drop table Patients cascade constraints;
+
+Table dropped.
+
+SQL> CREATE TABLE Patients (
+  2  	 patientId   NUMBER(8) PRIMARY KEY,
+  3  	 firstName   VARCHAR2(40) NOT NULL,
+  4  	 lastName    VARCHAR2(40) NOT NULL,
+  5  	 disease     VARCHAR2(120),
+  6  	 ssn	     VARCHAR2(11) UNIQUE,
+  7  	 phoneNum    VARCHAR2(20) UNIQUE,
+  8  	 roomNum     VARCHAR2(10),
+  9  	 treatment   VARCHAR2(200),
+ 10  	 daysIn      NUMBER(4),
+ 11  	 docId	     NUMBER(6),
+ 12  	 careEmpId   NUMBER(6)
+ 13  );
+
+Table created.
+
+SQL> 
+SQL> drop table Rooms cascade constraints;
+
+Table dropped.
+
+SQL> CREATE TABLE Rooms (
+  2  	 patientId	NUMBER(8) PRIMARY KEY,
+  3  	 roomNum	VARCHAR2(10) NOT NULL UNIQUE,
+  4  	 roomType	VARCHAR2(30) NOT NULL,
+  5  	 tendingEmpId	NUMBER(6)
+  6  );
+
+Table created.
+
+SQL> 
+SQL> drop table Billing cascade constraints;
+
+Table dropped.
+
+SQL> CREATE TABLE Billing (
+  2  	 patId	     NUMBER(8) PRIMARY KEY,
+  3  	 amount      NUMBER(10,2) NOT NULL,
+  4  	 treatment   VARCHAR2(200)
+  5  );
+
+Table created.
+
+SQL> 
+SQL> 
+SQL> -- Insert sample data
+SQL> INSERT INTO Employees VALUES (101, 'Ava', 'Patel', 'Nurse');
+
+1 row created.
+
+SQL> 
+SQL> INSERT INTO Employees VALUES (102, 'Noah', 'Brooks', 'Phlebotomist');
+
+1 row created.
+
+SQL> 
+SQL> INSERT INTO Employees VALUES (103, 'Chris', 'Smith', 'Intern');
+
+1 row created.
+
+SQL> 
+SQL> INSERT INTO Employees VALUES (104, 'Matthew', 'Marshall', 'Scrub Tech');
+
+1 row created.
+
+SQL> 
+SQL> INSERT INTO Employees VALUES (105, 'Lisa', 'Walters', 'Resident');
+
+1 row created.
+
+SQL> 
+SQL> 
+SQL> 
+SQL> INSERT INTO Doctors VALUES (201, 'Leah', 'Morgan', '201-22-3301');
+
+1 row created.
+
+SQL> 
+SQL> INSERT INTO Doctors VALUES (202, 'Rachel', 'Bailey', '202-22-4718');
+
+1 row created.
+
+SQL> 
+SQL> INSERT INTO Doctors VALUES (203, 'Lucia', 'Caminos', '203-51-1801');
+
+1 row created.
+
+SQL> 
+SQL> INSERT INTO Doctors VALUES (204, 'Robert', 'Parks', '204-90-0924');
+
+1 row created.
+
+SQL> 
+SQL> INSERT INTO Doctors VALUES (205, 'Jason', 'Duval', '205-41-4810');
+
+1 row created.
+
+SQL> 
+SQL> 
+SQL> -- roomNum is NULL for now because the Rooms table refers to Patients
+SQL> INSERT INTO Patients VALUES (1001, 'Olivia', 'Diaz', 'Hypertension', '222-33-4401', '212-555-1001', NULL, 'Medication and blood pressure monitoring', 4, 201, 101);
+
+1 row created.
+
+SQL> 
+SQL> INSERT INTO Patients VALUES (1002, 'Liam', 'Turner', 'Fracture', '222-33-4402', '212-555-1002', NULL, 'Cast application and X-ray', 6, 202, 102);
+
+1 row created.
+
+SQL> 
+SQL> INSERT INTO Patients VALUES (1003, 'Emma', 'Wilson', 'Pneumonia', '222-33-4403', '212-555-1003', NULL, 'Antibiotics and oxygen therapy', 5, 203, 103);
+
+1 row created.
+
+SQL> 
+SQL> INSERT INTO Patients VALUES (1004, 'Mason', 'Brooks', 'Appendicitis', '222-33-4404', '212-555-1004', NULL, 'Appendectomy and post-operative care', 3, 204, 104);
+
+1 row created.
+
+SQL> 
+SQL> INSERT INTO Patients VALUES (1005, 'Sophia', 'Bennett', 'Migraine', '222-33-4405', '212-555-1005', NULL, 'Pain management and observation', 2, 205, 105);
+
+1 row created.
+
+SQL> 
+SQL> 
+SQL> 
+SQL> INSERT INTO Rooms VALUES (1001, '101', 'Patient Room', 101);
+
+1 row created.
+
+SQL> 
+SQL> INSERT INTO Rooms VALUES (1002, '102', 'Patient Room', 102);
+
+1 row created.
+
+SQL> 
+SQL> INSERT INTO Rooms VALUES (1003, 'ICU-1', 'ICU', 103);
+
+1 row created.
+
+SQL> 
+SQL> INSERT INTO Rooms VALUES (1004, 'OR-1', 'Operating Theater', 104);
+
+1 row created.
+
+SQL> 
+SQL> INSERT INTO Rooms VALUES (1005, '103', 'Patient Room', 105);
+
+1 row created.
+
+SQL> 
+SQL> 
+SQL> -- Update each patient's room number
+SQL> UPDATE Patients SET roomNum = '101'   WHERE patientId = 1001;
+
+1 row updated.
+
+SQL> UPDATE Patients SET roomNum = '102'   WHERE patientId = 1002;
+
+1 row updated.
+
+SQL> UPDATE Patients SET roomNum = 'ICU-1' WHERE patientId = 1003;
+
+1 row updated.
+
+SQL> UPDATE Patients SET roomNum = 'OR-1'  WHERE patientId = 1004;
+
+1 row updated.
+
+SQL> UPDATE Patients SET roomNum = '103'   WHERE patientId = 1005;
+
+1 row updated.
+
+SQL> 
+SQL> 
+SQL> -- Insert one Billing record for each patient
+SQL> INSERT INTO Billing VALUES (1001, 1800.00, 'Medication and blood pressure monitoring');
+
+1 row created.
+
+SQL> 
+SQL> INSERT INTO Billing VALUES (1002, 4200.00, 'Cast application and X-ray');
+
+1 row created.
+
+SQL> 
+SQL> INSERT INTO Billing VALUES (1003, 3750.00, 'Antibiotics and oxygen therapy');
+
+1 row created.
+
+SQL> 
+SQL> INSERT INTO Billing VALUES (1004, 5100.00, 'Appendectomy and post-operative care');
+
+1 row created.
+
+SQL> 
+SQL> INSERT INTO Billing VALUES (1005, 1200.00, 'Pain management and observation');
+
+1 row created.
+
+SQL> 
+SQL> 
+SQL> COMMIT;
+
+Commit complete.
+
+SQL> 
+SQL> -- Display each table
+SQL> SELECT * FROM Employees ORDER BY empId;
+
+     EMPID FIRSTNAME                                LASTNAME                                 OCCUPATION
+---------- ---------------------------------------- ---------------------------------------- ----------------------------------------
+       101 Ava                                      Patel                                    Nurse
+       102 Noah                                     Brooks                                   Phlebotomist
+       103 Chris                                    Smith                                    Intern
+       104 Matthew                                  Marshall                                 Scrub Tech
+       105 Lisa                                     Walters                                  Resident
+
+5 rows selected.
+
+SQL> SELECT * FROM Doctors ORDER BY docId;
+
+     DOCID FIRSTNAME                                LASTNAME                                 SSN
+---------- ---------------------------------------- ---------------------------------------- -----------
+       201 Leah                                     Morgan                                   201-22-3301
+       202 Rachel                                   Bailey                                   202-22-4718
+       203 Lucia                                    Caminos                                  203-51-1801
+       204 Robert                                   Parks                                    204-90-0924
+       205 Jason                                    Duval                                    205-41-4810
+
+5 rows selected.
+
+SQL> SELECT * FROM Patients ORDER BY patientId;
+
+ PATIENTID FIRSTNAME                                LASTNAME
+---------- ---------------------------------------- ----------------------------------------
+DISEASE                                                                                                                  SSN         PHONENUM             ROOMNUM
+------------------------------------------------------------------------------------------------------------------------ ----------- -------------------- ----------
+TREATMENT
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+    DAYSIN      DOCID  CAREEMPID
+---------- ---------- ----------
+      1001 Olivia                                   Diaz
+Hypertension                                                                                                             222-33-4401 212-555-1001         101
+Medication and blood pressure monitoring
+         4        201        101
+
+      1002 Liam                                     Turner
+Fracture                                                                                                                 222-33-4402 212-555-1002         102
+Cast application and X-ray
+         6        202        102
+
+      1003 Emma                                     Wilson
+Pneumonia                                                                                                                222-33-4403 212-555-1003         ICU-1
+Antibiotics and oxygen therapy
+         5        203        103
+
+      1004 Mason                                    Brooks
+Appendicitis                                                                                                             222-33-4404 212-555-1004         OR-1
+Appendectomy and post-operative care
+         3        204        104
+
+      1005 Sophia                                   Bennett
+Migraine                                                                                                                 222-33-4405 212-555-1005         103
+Pain management and observation
+         2        205        105
+
+
+5 rows selected.
+
+SQL> SELECT * FROM Rooms ORDER BY roomNum;
+
+ PATIENTID ROOMNUM    ROOMTYPE                       TENDINGEMPID
+---------- ---------- ------------------------------ ------------
+      1001 101        Patient Room                            101
+      1002 102        Patient Room                            102
+      1005 103        Patient Room                            105
+      1003 ICU-1      ICU                                     103
+      1004 OR-1       Operating Theater                       104
+
+5 rows selected.
+
+SQL> SELECT * FROM Billing ORDER BY patId;
+
+     PATID     AMOUNT
+---------- ----------
+TREATMENT
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+      1001       1800
+Medication and blood pressure monitoring
+
+      1002       4200
+Cast application and X-ray
+
+      1003       3750
+Antibiotics and oxygen therapy
+
+      1004       5100
+Appendectomy and post-operative care
+
+      1005       1200
+Pain management and observation
+
+
+5 rows selected.
+
+SQL> 
+SQL> 
+SQL> -- Display Patients together with their doctor, caregiver, and room
+SQL> SELECT
+  2  	 p.patientId,
+  3  	 p.firstName AS patientFirstName,
+  4  	 p.lastName AS patientLastName,
+  5  	 p.disease,
+  6  	 p.ssn,
+  7  	 p.phoneNum,
+  8  	 p.treatment,
+  9  	 p.daysIn,
+ 10  	 d.firstName AS doctorFirstName,
+ 11  	 d.lastName AS doctorLastName,
+ 12  	 e.firstName AS caregiverFirstName,
+ 13  	 e.lastName AS caregiverLastName,
+ 14  	 r.roomNum,
+ 15  	 r.roomType
+ 16  FROM Patients p
+ 17  LEFT JOIN Doctors d
+ 18  	 ON p.docId = d.docId
+ 19  LEFT JOIN Employees e
+ 20  	 ON p.careEmpId = e.empId
+ 21  LEFT JOIN Rooms r
+ 22  	 ON p.patientId = r.patientId
+ 23  ORDER BY p.patientId;
+
+ PATIENTID PATIENTFIRSTNAME                         PATIENTLASTNAME
+---------- ---------------------------------------- ----------------------------------------
+DISEASE                                                                                                                  SSN         PHONENUM
+------------------------------------------------------------------------------------------------------------------------ ----------- --------------------
+TREATMENT
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+    DAYSIN DOCTORFIRSTNAME                          DOCTORLASTNAME                           CAREGIVERFIRSTNAME                       CAREGIVERLASTNAME                        ROOMNUM
+---------- ---------------------------------------- ---------------------------------------- ---------------------------------------- ---------------------------------------- ----------
+ROOMTYPE
+------------------------------
+      1001 Olivia                                   Diaz
+Hypertension                                                                                                             222-33-4401 212-555-1001
+Medication and blood pressure monitoring
+         4 Leah                                     Morgan                                   Ava                                      Patel                                    101
+Patient Room
+
+      1002 Liam                                     Turner
+Fracture                                                                                                                 222-33-4402 212-555-1002
+Cast application and X-ray
+         6 Rachel                                   Bailey                                   Noah                                     Brooks                                   102
+Patient Room
+
+      1003 Emma                                     Wilson
+Pneumonia                                                                                                                222-33-4403 212-555-1003
+Antibiotics and oxygen therapy
+         5 Lucia                                    Caminos                                  Chris                                    Smith                                    ICU-1
+ICU
+
+      1004 Mason                                    Brooks
+Appendicitis                                                                                                             222-33-4404 212-555-1004
+Appendectomy and post-operative care
+         3 Robert                                   Parks                                    Matthew                                  Marshall                                 OR-1
+Operating Theater
+
+      1005 Sophia                                   Bennett
+Migraine                                                                                                                 222-33-4405 212-555-1005
+Pain management and observation
+         2 Jason                                    Duval                                    Lisa                                     Walters                                  103
+Patient Room
+
+ PATIENTID PATIENTFIRSTNAME                         PATIENTLASTNAME
+---------- ---------------------------------------- ----------------------------------------
+DISEASE                                                                                                                  SSN         PHONENUM
+------------------------------------------------------------------------------------------------------------------------ ----------- --------------------
+TREATMENT
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+    DAYSIN DOCTORFIRSTNAME                          DOCTORLASTNAME                           CAREGIVERFIRSTNAME                       CAREGIVERLASTNAME                        ROOMNUM
+---------- ---------------------------------------- ---------------------------------------- ---------------------------------------- ---------------------------------------- ----------
+ROOMTYPE
+------------------------------
+
+
+5 rows selected.
+
+SQL> 
+SQL> spool off;
