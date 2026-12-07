@@ -2,6 +2,9 @@ spool U:\F26-ITC341\ITC341_FinalProject\finalLog.txt
 
 
 set echo on;
+-- VV note: will truncate Patients if all attributes are selected at once VV
+SET WRAP OFF
+
 
 -- Create all tables
 
